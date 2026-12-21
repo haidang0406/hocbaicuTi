@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FFFBF2" />
+  <meta name="theme-color" content="#EEF5FF" />
   <title>hocbaicuTi – Học vui lớp 1</title>
   <style>
-:root { --bg:#FFFBF2; --card:#fff; --text:#243044; --mut:#566176; --line:#e6e1d6; --r:18px; --ac:#2563EB; --bg2:#E8F3FF; }
+:root { --bg:#EEF5FF; --card:#fff; --text:#243044; --mut:#566176; --line:#e6e1d6; --r:18px; --ac:#2563EB; --bg2:#E8F3FF; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--text); font:17px/1.5 "Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif; padding-bottom:76px; }
 button { font:inherit; color:inherit; cursor:pointer; min-height:44px; border:0; background:none; }
 button:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
 h1 { font-size:1.6rem; margin:.3em 0; } h2 { font-size:1.2rem; margin:1.4em 0 .5em; }
 small { color:var(--mut); }
-.t-math { --ac:#2563EB; --bg2:#E8F3FF; } .t-vietnamese { --ac:#E85D65; --bg2:#FFF0F0; }
-.t-english { --ac:#219653; --bg2:#EAF8EE; } .t-games { --ac:#D97706; --bg2:#FFF4DD; }
+.t-math { --ac:#1D6FE0; --bg2:#E8F3FF; } .t-vietnamese { --ac:#E11D62; --bg2:#FFF0F0; }
+.t-english { --ac:#15883E; --bg2:#EAF8EE; } .t-games { --ac:#D35F00; --bg2:#FFF4DD; }
 main { max-width:900px; margin:0 auto; padding:14px; }
 header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:6px 12px; gap:8px; }
 .brand { font-weight:800; font-size:1.1rem; }
@@ -66,6 +66,26 @@ input[type=text] { font:inherit; min-height:44px; padding:0 12px; border:2px sol
 .q { font-size:1.7rem; } .fb { min-height:3em; font-weight:600; }
 .clockbar { position:sticky; top:56px; z-index:4; display:flex; justify-content:space-between; align-items:center; }
 .warn { color:#b45309; font-weight:800; }
+/* Nhân vật + màu nhận diện */
+.mc { display:inline-block; width:80px; height:80px; flex:none; } .mc svg { width:100%; height:100%; display:block; }
+.mc.lg { width:120px; height:120px; } .mc.sm { width:60px; height:60px; }
+.center { text-align:center; }
+.hero { background:#D35400; color:#fff; border-radius:var(--r); }
+.hero .mc { background:#fff; border-radius:50%; padding:6px; }
+.avatar { width:110px; height:110px; border-radius:50%; object-fit:cover; border:4px solid #fff; flex:none; }
+.scard { display:flex; align-items:center; gap:12px; background:var(--ac); color:#fff; border:0; }
+.scard .mc, .shead .mc { background:#fff; border-radius:50%; padding:5px; }
+.scard h3 { margin:0; font-size:1.35rem; } .scard small, .shead small { color:#fff; }
+.scard > span:last-child, .shead > div { flex:1; }
+.shead { display:flex; align-items:center; gap:14px; background:var(--ac); color:#fff; border-radius:var(--r); padding:12px 16px; }
+.shead h1 { margin:0; }
+.scard .bar, .shead .bar { background:rgba(255,255,255,.35); } .scard .bar i, .shead .bar i { background:#fff; }
+.lcard { background:#fff; border:2px solid var(--ac); border-left-width:8px; }
+.gcard { border:3px solid var(--ac); }
+.fb { display:flex; align-items:center; gap:10px; margin:12px 0; position:relative; } .fb p { margin:0; }
+.stars { position:absolute; left:20px; top:0; font-size:1.6rem; pointer-events:none; opacity:0; }
+@media (prefers-reduced-motion:no-preference) { .stars { animation:fly 1.2s ease-out; } }
+@keyframes fly { 0% { opacity:1; transform:translateY(0) } 100% { opacity:0; transform:translateY(-90px) scale(1.6) } }
   </style>
 </head>
 <body>
@@ -196,10 +216,116 @@ const GEN = {
   "vietnamese-03": i => { const [c] = pick(LET); return i % 2 ? mc(`Chữ hoa của "${c.toLowerCase()}" là?`, c, LET.map(x => x[0]), `Chữ hoa của ${c.toLowerCase()} là ${c}.`) : mc(`Chữ thường của "${c}" là?`, c.toLowerCase(), LET.map(x => x[0].toLowerCase()), `Chữ thường của ${c} là ${c.toLowerCase()}.`); },
   "english-01": () => { const k = R(25); return mc(`Which letter comes after ${AZ[k]}?`, AZ[k + 1], AZ, `After ${AZ[k]} comes ${AZ[k + 1]}.`); },
   "english-02": i => { const c = pick(AZ); return i % 2 ? mc(`Uppercase of "${c.toLowerCase()}"?`, c, AZ, `${c.toLowerCase()} → ${c}.`) : mc(`Lowercase of "${c}"?`, c.toLowerCase(), AZ.map(x => x.toLowerCase()), `${c} → ${c.toLowerCase()}.`); },
-  "english-04": () => { const [e, n] = pick(COL); return mc(`Which color is ${e}?`, n, COL.map(x => x[1]), `${e} is ${n}.`); },
+  "english-04": i => { const [e, n] = pick(COL); return i % 2 ? mc(`Which one is "${n}"?`, e, COL.map(x => x[0]), `${e} is ${n}.`) : mc(`Which color is ${e}?`, n, COL.map(x => x[1]), `${e} is ${n}.`); },
   "english-05": i => { const n = 1 + R(10); return i % 2 ? mc(`${n} in English is?`, NUM[n], NUM, `${n} is ${NUM[n]}.`) : mc(`Which number is "${NUM[n]}"?`, n, nums(0, 10), `${NUM[n]} is ${n}.`); },
-  "english-06": () => { const [e, n] = pick(AN); return mc(`${e} = ?`, n, AN.map(x => x[1]), `${e} is a ${n}.`); }
+  "english-06": i => { const [e, n] = pick(AN); return i % 2 ? mc(`Which one is a ${n}?`, e, AN.map(x => x[0]), `${e} is a ${n}.`) : mc(`${e} = ?`, n, AN.map(x => x[1]), `${e} is a ${n}.`); }
 };
+
+// ===== 19 bài còn lại =====
+// P: ghép cặp [a,b]; lượt lẻ hỏi ngược. VOC: từ vựng Anh–Việt. LS: nghe rồi chọn hình (q.say = nội dung đọc)
+const P = (list, f, g) => i => { const [a, b] = pick(list); return g && i % 2 ? mc(g(b), a, list.map(x => x[0]), `${a} – ${b}`) : mc(f(a), b, list.map(x => x[1]), `${a} – ${b}`); };
+const VOC = list => P(list, a => `"${a}" nghĩa là gì?`, b => `Tiếng Anh của "${b}" là?`);
+const LS = list => () => { const [e, n] = pick(list); return { ...mc("🔊 Listen and choose:", e, list.map(x => x[0]), `${n} = ${e}`), say: n }; };
+const SOL = [["⚽","khối cầu"],["🎲","khối lập phương"],["🥫","khối trụ"],["📦","khối hộp chữ nhật"]];
+const POS = [["Quả bóng nằm trên bàn. Quả bóng ở … bàn","trên"],["Mèo nằm dưới ghế. Mèo ở … ghế","dưới"],["Số 2 đứng trước số 3. Số 2 ở … số 3","trước"],["Số 4 đứng sau số 3. Số 4 ở … số 3","sau"],["Cá bơi trong bể. Cá ở … bể","trong"],["Giày để ngoài cửa. Giày ở … cửa","ngoài"]];
+const CON = [["Nối hai điểm ta được","đoạn thẳng"],["Viết tắt của xăng-ti-mét là","cm"],["Thước kẻ dùng để","đo độ dài"]];
+const DAYS = ["Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy","Chủ nhật"];
+const TONE = [["bà","dấu huyền"],["bá","dấu sắc"],["bả","dấu hỏi"],["bã","dấu ngã"],["bạ","dấu nặng"],["ba","không có dấu"]];
+const GHEP = [["m","e","me"],["b","a","ba"],["c","á","cá"],["l","á","lá"],["h","oa","hoa"],["g","à","gà"],["t","áo","táo"],["x","e","xe"],["n","ơ","nơ"],["v","oi","voi"]];
+const VAN = [["cam","am"],["bàn","an"],["vàng","ang"],["bóng","ong"],["voi","oi"],["bay","ay"],["sau","au"],["dép","ep"]];
+const HINH = [["🐱","mèo"],["🐶","chó"],["🐟","cá"],["🐔","gà"],["🌸","hoa"],["🚗","xe"],["🍎","táo"],["⭐","sao"],["🏠","nhà"],["🐘","voi"]];
+const CAU = [["Mèo ngủ trên ghế.","mèo"],["Chó chạy ở sân.","chó"],["Gà mổ thóc.","gà"],["Cá bơi trong hồ.","cá"],["Chim hót trên cây.","chim"],["Bò ăn cỏ.","bò"],["Voi uống nước.","voi"],["Vịt bơi ở ao.","vịt"]];
+const STORY = [
+  ["Nam có một chú chó tên là Vàng. Sáng nào Nam cũng cho Vàng ăn.", [["Chú chó tên là gì?","Vàng",["Nâu","Lu"]], ["Ai cho chó ăn?","Nam",["Mẹ","Bố"]]]],
+  ["Mai có quả bóng đỏ. Mai chơi bóng ở sân với Lan.", [["Quả bóng màu gì?","đỏ",["xanh","vàng"]], ["Mai chơi ở đâu?","ở sân",["ở nhà","ở lớp"]]]],
+  ["Trời mưa. Bé mặc áo mưa rồi đi học cùng mẹ.", [["Trời thế nào?","mưa",["nắng","gió"]], ["Bé đi học cùng ai?","mẹ",["bố","bà"]]]],
+  ["Con mèo nằm trên ghế. Nó bắt được một con chuột.", [["Mèo nằm ở đâu?","trên ghế",["dưới bàn","trong hộp"]], ["Mèo bắt được con gì?","chuột",["cá","chim"]]]],
+  ["Chủ nhật, cả nhà đi công viên. Bé ăn kem rất vui.", [["Cả nhà đi đâu?","công viên",["chợ","trường"]], ["Bé ăn gì?","kem",["bánh","kẹo"]]]]
+];
+const DIEN = [["🎀","ơ","n","nơ"],["⭐","ao","s","sao"],["🐘","oi","v","voi"],["🚗","e","x","xe"],["🍬","ẹo","k","kẹo"],["🐍","ắn","r","rắn"],["🦆","ịt","v","vịt"],["⚽","óng","b","bóng"]];
+const CK = [["á","c"],["ò","c"],["ẹo","k"],["éo","k"],["à","g"],["ạo","g"],["ế","gh"],["é","gh"],["ủ","ng"],["ô","ng"],["ỉ","ngh"],["é","ngh"]];
+const PH = [["A","apple"],["B","ball"],["C","cat"],["D","dog"],["E","egg"],["F","fish"],["G","goat"],["H","hat"],["M","moon"],["S","sun"]];
+const INTRO = [["What's your name?","My name is Lan."],["How old are you?","I'm six."],["How are you?","I'm fine, thank you."],["Nice to meet you.","Nice to meet you, too."],["Hello, I'm Nam.","Hi, Nam!"]];
+const OBJ = [["📖","book"],["✏️","pencil"],["🎒","bag"],["🪑","chair"]];
+const S12 = [["🐱","I like cats."],["🐶","I see a dog."],["🔴","It is red."],["📖","I have a book."],["🍎","I like apples."],["🐟","It is a fish."]];
+
+Object.assign(GEN, {
+  "math-08": i => { if (i % 2) return P(SOL, a => `${a} là khối gì?`, b => `Khối nào là ${b}?`)(i >> 1); const [p, a] = pick(POS); return mc(p, a, ["trên","dưới","trước","sau","trong","ngoài"], `Đáp án là "${a}".`); },
+  "math-09": i => {
+    if (i % 3 === 2) return P(CON, a => `${a} …`)(0);
+    let a = 1 + R(7), b = 1 + R(7); if (a === b) b = a % 7 + 1;
+    const w = i % 2 ? "dài" : "ngắn", r = (a > b) === (w === "dài") ? "A" : "B";
+    return { ...mc(`A: ${"▬".repeat(a)}\nB: ${"▬".repeat(b)}\nDây nào ${w} hơn?`, r, ["A", "B"], `A có ${a} đoạn, B có ${b} đoạn.`), say: `Dây nào ${w} hơn?` };
+  },
+  "math-11": i => {
+    if (i % 2) { const k = R(6); return mc(`Sau ${DAYS[k]} là thứ mấy?`, DAYS[k + 1], DAYS, `Sau ${DAYS[k]} là ${DAYS[k + 1]}.`); }
+    const h = 1 + R(12); return mc(`Kim giờ chỉ số ${h}, kim phút chỉ số 12. Là mấy giờ?`, `${h} giờ`, nums(1, 12).map(x => `${x} giờ`), `Kim phút chỉ 12 là đúng ${h} giờ.`);
+  },
+  "vietnamese-04": P(TONE, a => `Tiếng "${a}" có dấu gì?`, b => `Tiếng nào ${b === "không có dấu" ? b : "có " + b}?`),
+  "vietnamese-05": i => { const [a, b, c] = pick(GHEP); return i % 2 ? mc(`${a} + ? = ${c}`, b, GHEP.map(x => x[1]), `${a} + ${b} = ${c}`) : mc(`${a} + ${b} = ?`, c, GHEP.map(x => x[2]), `${a} + ${b} = ${c}`); },
+  "vietnamese-06": P(VAN, a => `Tiếng "${a}" có vần gì?`, b => `Vần "${b}" có trong tiếng nào?`),
+  "vietnamese-07": P(HINH, a => `Hình ${a} đọc là gì?`, b => `Từ "${b}" là hình nào?`),
+  "vietnamese-08": P(CAU, a => `"${a}"\nCâu nói về con gì?`, b => `Câu nào nói về ${b}?`),
+  "vietnamese-09": i => { const s = STORY[(i >> 1) % 5], q = s[1][i % 2]; return { ...mc(`"${s[0]}"\n${q[0]}`, q[1], [q[1], ...q[2]], `Đọc lại: ${s[0]}`), say: `${s[0]} ${q[0]}` }; },
+  "vietnamese-10": i => { const [e, r, l, w] = pick(DIEN); return i % 2 ? mc(`Điền chữ còn thiếu: ${e} …${r}`, l, DIEN.map(x => x[2]), `${l} + ${r} = ${w}.`) : mc(`${e} viết là gì?`, w, DIEN.map(x => x[3]), `${e} là ${w}.`); },
+  "vietnamese-11": () => {
+    const [r, a] = pick(CK), p = a.startsWith("ng") ? ["ng", "ngh"] : a[0] === "g" ? ["g", "gh"] : ["c", "k"];
+    return mc(`Chọn chữ đúng: …${r}`, a, p, `"${a}${r}": trước ${["k", "gh", "ngh"].includes(a) ? "e, ê, i" : "a, o, ô, u, ơ"} viết "${a}".`);
+  },
+  "vietnamese-12": i => {
+    const k = i % 3;
+    if (k === 0) { const n = pick(["Lan", "Nam", "Hà", "Minh", "Mai", "Bình"]); return mc("Cách viết tên bạn đúng là?", n, [n, n.toLowerCase()], `Tên riêng viết hoa chữ cái đầu: ${n}.`); }
+    if (k === 1) { const [s, p] = pick(["Bé đi học|.", "Mẹ đi chợ|.", "Bạn tên là gì|?", "Bạn có khỏe không|?", "Cẩn thận|!", "Ôi, đẹp quá|!"]).split("|"); return mc(`Cuối câu "${s}" cần dấu gì?`, p, [".", "?", "!"], `Câu "${s}${p}" kết thúc bằng ${p}.`); }
+    const s = pick(["Em đi học.", "Mẹ đi chợ.", "Bé ăn cơm.", "Trời đẹp quá."]); return mc("Câu nào viết đúng?", s, [s, s[0].toLowerCase() + s.slice(1)], "Đầu câu phải viết hoa.");
+  },
+  "english-03": P(PH, a => `Which word starts with "${a}"?`, b => `"${b}" starts with which letter?`),
+  "english-07": VOC([["Hello","xin chào"],["Goodbye","tạm biệt"],["Good morning","chào buổi sáng"],["Good night","chúc ngủ ngon"],["See you","hẹn gặp lại"]]),
+  "english-08": i => { if (i % 2) { const [t, a] = pick([["My name ___ Nam.", "is"], ["I ___ six years old.", "am"], ["You ___ my friend.", "are"]]); return mc(t, a, ["is", "am", "are"], `Đúng là: ${t.replace("___", a)}`); } return P(INTRO, a => `Choose the answer: "${a}"`)(0); },
+  "english-09": VOC([["Please","làm ơn"],["Thank you","cảm ơn"],["Sorry","xin lỗi"],["book","quyển sách"],["pen","cái bút"],["bag","cặp sách"],["ruler","thước kẻ"],["desk","bàn học"]]),
+  "english-10": i => { if (i % 2) return LS(COL)(); const n = 1 + R(10); return { ...mc("🔊 Listen and choose the number:", n, nums(0, 10), `${NUM[n]} = ${n}`), say: NUM[n] }; },
+  "english-11": LS(AN.concat(OBJ)),
+  "english-12": LS(S12)
+});
+// PRAISE: 100 câu khen khi trả lời đúng. Xáo trộn rồi rút lần lượt, hết vòng mới xáo lại (không lặp liên tiếp).
+const PRAISE = [
+"Giỏi quá trời quá đất!","Bé thông minh như bạn cú mèo!","Đỉnh của chóp luôn!","Wow, não bé phát sáng rồi!","Ôi, giỏi hơn cả siêu nhân!",
+"Chính xác như đồng hồ báo thức!","Bé là ngôi sao sáng nhất hôm nay!","Tuyệt cú mèo!","Hoan hô hoan hô, bé đúng rồi!","Voi con cũng vỗ tay khen bé!",
+"Khỉ con nhảy cẫng lên vì vui!","Thần đồng xuất hiện rồi nè!","Đúng bon bon luôn!","Bé giỏi hơn cả chú robot!","Trời ơi, sao bé giỏi dữ vậy!",
+"Mèo con cũng phải gật đầu khen bé!","Ăn mừng bằng điệu nhảy nào!","Cá heo nhảy múa chúc mừng bé!","Bé là siêu nhân học giỏi!","Bộ não của bé bay như tên lửa!",
+"Pằng pằng, trúng phóc!","Gà con kêu chíp chíp vui quá!","Tuyệt vời ông mặt trời!","Bé nhanh nhẹn như chú sóc!","Cho bé một tràng pháo tay nào!",
+"Đỉnh quá đi, bé ơi!","Bé làm cả lớp phải ngạc nhiên!","Hay quá, hay quá, hay quá!","Chú khủng long cũng muốn học bé!","Cầu vồng hiện ra kìa!",
+"Siêu sao nhí đã xuất hiện!","Bé giỏi như có phép thuật!","Chuẩn không cần chỉnh!","Bé trả lời nhanh như chớp!","Cá vàng bơi vòng tròn mừng bé!",
+"Ôi chao, đúng quá đúng!","Bé là nhà thông thái nhí!","Gấu trúc vỗ bụng khen bé giỏi!","Kẹo ngọt dành tặng bé giỏi đây!","Bé giỏi đến nỗi mặt trăng cũng cười!",
+"Chiêu này của bé thật đỉnh!","Nhảy lên một cái nào!","Bé là số một!","Chú ếch nhảy tưng tưng vì vui!","Quá đã luôn!",
+"Cả nhà sẽ tự hào về bé!","Xuất sắc, xuất sắc, xuất sắc!","Bé giỏi hơn cả máy tính!","Cánh diều của bé bay cao vút rồi!","Bạn thỏ cũng nhảy múa mừng bé!",
+"Một câu trả lời lấp lánh!","Bé là chiến binh học giỏi!","Ting ting, đúng rồi nè!","Chú voi vỗ vòi khen bé!","Chuẩn luôn bé ơi!",
+"Trái tim vui như pháo hoa!","Giỏi ơi là giỏi!","Bé ăn điểm mười trong lòng mình rồi!","Bạn cá voi cũng thích bé!","Sao băng rơi xuống chúc mừng bé!",
+"Bé là tia chớp thông minh!","Đúng ngay tắp lự!","Chim sẻ hót vang khen bé!","Hôm nay bé giỏi không ai bằng!","Bé đáng yêu mà còn giỏi nữa chứ!",
+"Cái bánh bao cũng phải cười vì bé giỏi!","Bé cứ thế phi nước đại nhé!","Trúng boong luôn!","Bé giỏi khỏi chê!","Thám tử nhí đã tìm ra đáp án!",
+"Siêu đỉnh siêu giỏi siêu dễ thương!","Cả vũ trụ đang vỗ tay cho bé!","Nhà vua cũng phải ban thưởng cho bé!","Lắc lư một cái nào!","Bé là quả táo thông minh nhất vườn!",
+"Bé giỏi như chú gấu thông thái!","Ngôi sao nhỏ lại tỏa sáng rồi!","Hoa nở rộ vì bé trả lời đúng!","Tặng bé một cái ôm thật chặt!","Chân bé nhanh, đầu bé càng nhanh!",
+"Trời ơi, bé đúng nữa rồi!","Bé là cao thủ học tập!","Kỳ lân cũng muốn làm bạn với bé!","Bé xứng đáng một nụ cười thật tươi!","Giỏi lắm, bé cưng!",
+"Bé đang làm nên lịch sử đấy!","Ngựa con phi nước đại mừng bé!","Bé là tài năng nhí!","Ông trăng bà sao cùng khen bé!","Vỗ tay, vỗ tay nào cả nhà ơi!",
+"Chú khỉ cũng phải bắt chước bé!","Đáp án đẹp như tranh vẽ!","Bé học giỏi, bụng bé cũng reo vui!","Tuyệt vời, bé đi tiếp nào!","Hết sảy luôn bé ơi!",
+"Đúng đẹp như phim hoạt hình!","Bé nhanh trí như chú cáo!","Hôm nay bé là nhà vô địch!","Ngon lành cành đào!","Bé giỏi quá, chúc mừng bé nhé!"
+];
+let praiseDeck = [];
+function nextPraise() {
+  if (!praiseDeck.length) { praiseDeck = shuf(PRAISE); if (praiseDeck[praiseDeck.length - 1] === nextPraise.last) praiseDeck.reverse(); }
+  return (nextPraise.last = praiseDeck.pop());
+}
+// 4 nhân vật SVG tự vẽ: mascot("fox" | môn học, "sm"|"lg")
+const EYES = y => `<circle cx="38" cy="${y}" r="5" fill="#1f2937"/><circle cx="62" cy="${y}" r="5" fill="#1f2937"/><circle cx="40" cy="${y-2}" r="1.7" fill="#fff"/><circle cx="64" cy="${y-2}" r="1.7" fill="#fff"/>`;
+const MASCOT = {
+  fox: `<path d="M12 8 38 30 14 48zM88 8 62 30 86 48z" fill="#F97316"/><ellipse cx="50" cy="58" rx="40" ry="33" fill="#F97316"/><path d="M10 62Q30 54 50 76Q70 54 90 62Q82 92 50 92Q18 92 10 62z" fill="#fff"/>${EYES(50)}<ellipse cx="50" cy="68" rx="6" ry="4" fill="#1f2937"/><path d="M43 78Q50 84 57 78" stroke="#1f2937" stroke-width="2.5" fill="none"/>`,
+  math: `<circle cx="17" cy="50" r="17" fill="#93C5FD"/><circle cx="83" cy="50" r="17" fill="#93C5FD"/><circle cx="50" cy="48" r="33" fill="#60A5FA"/><rect x="41" y="58" width="18" height="36" rx="9" fill="#93C5FD"/>${EYES(46)}<text x="50" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">123</text>`,
+  vietnamese: `<ellipse cx="34" cy="26" rx="10" ry="23" fill="#F9A8D4"/><ellipse cx="66" cy="26" rx="10" ry="23" fill="#F9A8D4"/><circle cx="50" cy="60" r="32" fill="#FBCFE8"/>${EYES(55)}<circle cx="50" cy="67" r="4" fill="#E11D62"/><rect x="28" y="82" width="44" height="16" rx="4" fill="#1D6FE0"/><text x="50" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">ABC</text>`,
+  english: `<path d="M36 24Q48-2 64 22z" fill="#EF4444"/><circle cx="50" cy="56" r="36" fill="#22C55E"/><circle cx="37" cy="48" r="11" fill="#fff"/><circle cx="63" cy="48" r="11" fill="#fff"/><circle cx="39" cy="49" r="5" fill="#1f2937"/><circle cx="61" cy="49" r="5" fill="#1f2937"/><path d="M39 62Q50 54 61 62Q59 84 50 88Q41 84 39 62z" fill="#F59E0B"/>`
+};
+const MNAME = { math: "Voi Toán", vietnamese: "Thỏ Chữ", english: "Vẹt English", fox: "Cáo Cam" };
+const mascot = (k, cls = "") => `<span class="mc ${cls}" role="img" aria-label="${MNAME[k]}"><svg viewBox="0 0 100 100">${MASCOT[k]}</svg></span>`;
+// Ảnh đại diện của bé (data URI)
+const AVATAR = "data:image/jpeg;base64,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";
 // CONFIG + STATE + STORAGE
 const CONFIG = { key: "hocbaicuti_v1", version: 1, starsPerLevel: 100 };
 const defaults = () => ({ v: CONFIG.version, stars: 0, name: "", status: {}, last: null, tab: {}, badges: [], sound: true, timer: true });
@@ -227,13 +353,13 @@ const crumbs = () => `<div class="crumbs"><button data-go="back">← Quay lại<
 const soon = gd => `<span class="soon">Sắp có • Giai đoạn ${gd}</span>`;
 
 const lessonCard = l => `<button class="lcard t-${l.subjectId}" data-go="lesson" data-id="${l.id}"><span class="ico" aria-hidden="true">${l.icon}</span><span><b>Bài ${l.num}: ${esc(l.title)}</b><small>${esc(l.focus)}</small></span><em class="badge">${STATUS[stat(l.id)]} • Mở bài</em></button>`;
-const subjCard = s => `<button class="card scard t-${s.id}" data-go="${s.id}"><h3>${s.icon} ${s.title}</h3><small>4 chủ đề • 12 bài</small>${bar(progress(s.id))}</button>`;
+const subjCard = s => `<button class="card scard t-${s.id}" data-go="${s.id}">${mascot(s.id)}<span><h3>${s.title}</h3><small>${MNAME[s.id]} • 12 bài</small>${bar(progress(s.id))}</span></button>`;
 
 const V = {
   home() {
     const l = LESSONS.find(x => x.id === save.last), lvl = Math.floor(save.stars / CONFIG.starsPerLevel) + 1;
     const mission = (txt, go, tab) => `<button class="card" data-go="${go}" data-tab="${tab}">${txt}</button>`;
-    return `<section class="hero"><div class="mascot" aria-hidden="true">🦊</div><div><h1>Xin chào, ${esc(save.name || "bạn nhỏ")}!</h1><p style="margin:0">Hôm nay mình học gì nào?</p></div></section>
+    return `<section class="hero">${AVATAR ? `<img class="avatar" src="${AVATAR}" alt="Ảnh của bé">` : mascot("fox", "lg")}<div><h1>Xin chào, ${esc(save.name || "cu Tí")}!</h1><p style="margin:0">Hôm nay mình học gì nào?</p></div></section>
 <div class="stats"><div class="card"><b>⭐ ${save.stars} sao</b><br><small>Cấp ${lvl}</small></div><div class="card"><b>Tiến độ tổng thể</b>${bar(progress())}</div></div>
 <h2>Học tiếp</h2>${l ? lessonCard(l) : `<div class="card">Chưa có bài nào. Chọn một môn để bắt đầu nhé!</div>`}
 <h2>Chọn môn học</h2><div class="grid">${SUBJECTS.map(subjCard).join("")}</div>
@@ -243,7 +369,7 @@ const V = {
   },
   subject() {
     const s = subj(ui.subject), tb = s.tabs.find(t => t.id === ui.tab) || s.tabs[0];
-    return `${crumbs()}<section class="t-${s.id}"><h1>${s.icon} ${s.title}</h1>${bar(progress(s.id))}
+    return `${crumbs()}<section class="t-${s.id}"><div class="shead">${mascot(s.id, "lg")}<div><h1>${s.title}</h1><small>${MNAME[s.id]} đồng hành cùng bé</small>${bar(progress(s.id))}</div></div>
 <div class="tabs" role="tablist">${s.tabs.map(t => `<button class="tab" role="tab" aria-selected="${t.id === tb.id}" data-go="tab" data-id="${t.id}">${t.icon} ${esc(t.title)}</button>`).join("")}</div>
 <div class="cards">${LESSONS.filter(l => l.tabId === tb.id).map(lessonCard).join("")}</div><h2>Kiểm tra</h2><div class="grid">${EXAMS.map((e, k) => `<button class="card" data-act="exam" data-k="${k}">⏱️ ${e[0]}<br><small>${e[1]} câu • ${e[2] / 60} phút${save.timer ? "" : " (không tính giờ)"}</small></button>`).join("")}</div></section>`;
   },
@@ -257,7 +383,7 @@ ${GEN[l.id] ? `<button class="btn" data-act="start" data-id="${l.id}">▶ Bắt 
   },
   games() {
     return `${crumbs()}<section class="t-games"><h1>🎮 Trò chơi</h1><p>8 dạng chơi sẽ có trong bài học và khu thử thách.</p>
-<div class="grid">${GAMES.map(g => `<div class="card scard"><h3>${g[0]} • ${esc(g[1])}</h3><small>${esc(g[2])}</small><p>${soon(4)}</p></div>`).join("")}</div></section>`;
+<div class="grid">${GAMES.map(g => `<div class="card gcard"><h3>${g[0]} • ${esc(g[1])}</h3><small>${esc(g[2])}</small><p>${soon(4)}</p></div>`).join("")}</div></section>`;
   },
   achievements() {
     return `${crumbs()}<h1>🏆 Thành tích</h1><div class="card"><b>⭐ Tổng sao: ${save.stars}</b></div>
@@ -340,7 +466,8 @@ function genQs(l, n = 10) {
   const g = GEN[l.id], out = [], seen = new Set();
   for (let k = 0; out.length < n && k < n * 30; k++) {
     const q = g(out.length);
-    if (!seen.has(q.prompt) || k > n * 20) { seen.add(q.prompt); out.push({ ...q, stage: out.length < 3 ? 0 : out.length < 7 ? 1 : 2 }); }
+    const key = q.prompt + "|" + q.answer;
+    if (!seen.has(key) || k > n * 20) { seen.add(key); out.push({ ...q, stage: out.length < 3 ? 0 : out.length < 7 ? 1 : 2 }); }
   }
   return out;
 }
@@ -355,7 +482,7 @@ function answer(v) {
   if (v === q.answer) {
     run.done = true; run.last = run.review ? 0 : run.tries === 1 ? 10 : 5;
     run.stars += run.last; if (run.tries === 1) run.first++; else run.wrong.push(q);
-    addStars(run.last); sfx(true);
+    addStars(run.last); run.praise = nextPraise(); sfx(true); say(run.praise, "vietnamese");
   } else { run.bad.push(v); sfx(false); }
   render(true);
 }
@@ -369,7 +496,7 @@ function nextQ() {
 // EXAM ENGINE (đồng hồ theo mốc deadline)
 function startExam(k, sid) {
   const [, n, sec] = EXAMS[k], ls = lessonsOf(sid).filter(l => GEN[l.id]), qs = [];
-  for (let t = 0; qs.length < n && t < n * 30; t++) { const q = GEN[pick(ls).id](R(10)); if (!qs.some(x => x.prompt === q.prompt) || t > n * 20) qs.push(q); }
+  for (let t = 0; qs.length < n && t < n * 30; t++) { const q = GEN[pick(ls).id](R(10)); if (!qs.some(x => x.prompt === q.prompt && x.answer === q.answer) || t > n * 20) qs.push(q); }
   ex = { k, sid, qs, ans: [], t0: Date.now(), end: save.timer ? Date.now() + sec * 1000 : 0 };
   Object.assign(ui, { view: "exam", subject: sid }); render();
   if (ex.end) { tick = setInterval(tickFn, 500); tickFn(); }
@@ -397,7 +524,8 @@ function act(d) {
     case "review": startRun(run.l, run.wrong.map(q => ({ ...q })), true); return true;
     case "opt": answer(d.v); return true;
     case "next": nextQ(); return true;
-    case "say": say(run.qs[run.i].prompt.split("\n")[0].replace(EMOJI, ""), run.l.subjectId); return true;
+    case "say": { const q = run.qs[run.i]; say(q.say || q.prompt.split("\n")[0].replace(EMOJI, ""), run.l.subjectId); return true; }
+    case "esay": say(ex.qs[+d.i].say, ex.sid); return true;
     case "exam": startExam(+d.k, ui.subject); return true;
     case "eopt": ex.ans[+d.i] = d.v; document.querySelectorAll(`[data-act=eopt][data-i="${d.i}"]`).forEach(b => b.classList.toggle("sel", b.dataset.v === d.v)); return true;
     case "submit": submitExam(); return true;
@@ -412,18 +540,18 @@ V.play = () => {
 <div class="bar"><i style="width:${run.i / run.qs.length * 100}%"></i></div>
 <h1 class="q">${esc(q.prompt).replace(/\n/g, "<br>")}</h1><button class="tab" data-act="say">🔊 Nghe</button>
 <div class="opts">${q.options.map(o => `<button class="opt ${run.bad.includes(o) ? "bad" : ""} ${run.done && o === q.answer ? "good" : ""}" data-act="opt" data-v="${esc(o)}" ${run.done || run.bad.includes(o) ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
-<p class="fb">${run.done ? `🎉 ${run.last === 10 ? "Giỏi quá! +10 ⭐" : run.last === 5 ? "Đúng rồi! +5 ⭐" : "Đúng rồi!"}<br><small>${esc(q.exp)}</small>` : run.bad.length ? `💪 Mình thử lại nhé!${run.bad.length > 1 ? `<br><small>Gợi ý: ${esc(q.exp)}</small>` : ""}` : ""}</p>
+<div class="fb">${mascot(run.done || run.bad.length ? "fox" : l.subjectId, "sm")}${run.done ? `<span class="stars" aria-hidden="true">⭐✨⭐</span>` : ""}<p>${run.done ? `🎉 ${esc(run.praise)}${run.last ? ` +${run.last} ⭐` : ""}<br><small>${esc(q.exp)}</small>` : run.bad.length ? `Không sao, thử lại nhé!${run.bad.length > 1 ? `<br><small>Gợi ý: ${esc(q.exp)}</small>` : ""}` : "Bé chọn đáp án nhé!"}</p></div>
 ${run.done ? `<button class="btn" data-act="next">${run.i + 1 < run.qs.length ? "Tiếp tục ▶" : "Xem kết quả ▶"}</button>` : ""}</section>`;
 };
 V.result = () => {
   const l = run.l, nx = LESSONS.find(x => x.subjectId === l.subjectId && x.num === l.num + 1 && GEN[x.id]);
-  return `${crumbs()}<section class="card t-${l.subjectId}"><h1>🎉 ${run.review ? "Ôn tập xong!" : "Hoàn thành bài!"}</h1>
+  return `${crumbs()}<section class="card t-${l.subjectId}"><div class="center">${mascot("fox", "lg")}</div><h1>🎉 ${run.review ? "Ôn tập xong!" : "Hoàn thành bài!"}</h1>
 <p>Đúng ngay lần đầu: <b>${run.first}/${run.qs.length}</b></p><p>⭐ Sao nhận được: <b>${run.stars + run.bonus}</b>${run.bonus ? ` (gồm ${run.bonus} sao hoàn thành bài)` : ""}</p>
 ${run.nb && run.nb.length ? `<p>🏅 Huy hiệu mới: <b>${run.nb.map(esc).join(", ")}</b></p>` : ""}<p>Bé làm tốt lắm, cứ học vui nhé!</p>
 ${run.wrong.length && !run.review ? `<button class="btn" data-act="review">Ôn câu sai</button> ` : ""}${nx ? `<button class="btn" data-act="start" data-id="${nx.id}">Bài tiếp theo ▶</button> ` : ""}<button class="tab" data-go="${l.subjectId}">Về môn học</button></section>`;
 };
 V.exam = () => `${crumbs()}<div class="card clockbar"><b>${EXAMS[ex.k][0]}</b>${ex.end ? `<span>⏱️ <span id="clock"></span></span>` : `<small>Không tính giờ</small>`}</div>
-${ex.qs.map((q, i) => `<section class="card"><p><b>${i + 1}.</b> ${esc(q.prompt).replace(/\n/g, "<br>")}</p><div class="opts">${q.options.map(o => `<button class="opt ${ex.ans[i] === o ? "sel" : ""}" data-act="eopt" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div></section>`).join("")}
+${ex.qs.map((q, i) => `<section class="card"><p><b>${i + 1}.</b> ${esc(q.prompt).replace(/\n/g, "<br>")}</p>${q.say ? `<button class="tab" data-act="esay" data-i="${i}">🔊 Nghe</button>` : ""}<div class="opts">${q.options.map(o => `<button class="opt ${ex.ans[i] === o ? "sel" : ""}" data-act="eopt" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div></section>`).join("")}
 <button class="btn" data-act="submit">Nộp bài</button>`;
 V.examResult = () => {
   const r = ex.res, n = ex.qs.length;
