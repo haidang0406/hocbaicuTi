@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Học Tập Của Bé</title>
+  <style>
+    :root {
+      --bg: #fff9ec;
+      --card: #ffffff;
+      --primary: #ff7b54;
+      --secondary: #4ea8de;
+      --success: #2ec4b6;
+      --text: #2b2d42;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, #ffb26b, #ff7b54);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .stars {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ffe5d9;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--secondary);
+      color: #fff;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    .tile {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      border: 3px solid transparent;
+    }
+    .tile:hover { transform: translateY(-3px); border-color: var(--secondary); }
+    .tile .big { font-size: 36px; font-weight: 800; }
+    .tile .sub { font-size: 14px; color: #555; margin-top: 6px; }
+    .quiz-box {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    }
+    .question { font-size: 32px; font-weight: 800; margin-bottom: 20px; }
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .opt-btn {
+      font-size: 24px;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 16px;
+      border: 2px solid var(--secondary);
+      background: #fff;
+      cursor: pointer;
+    }
+    .feedback { margin-top: 18px; font-size: 20px; font-weight: 700; min-height: 28px; }
+    .next-btn {
+      margin-top: 14px;
+      background: var(--success);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Góc Học Tập Của Bé</h1>
+    <div class="stars">Ngôi sao đã đạt: <span id="starCount">0</span> ⭐</div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="abc">Chữ cái & Từ</button>
+      <button class="tab-btn" data-tab="num">Đếm số</button>
+      <button class="tab-btn" data-tab="quiz">Đố vui toán</button>
+    </div>
+
+    <section id="abc" class="panel active">
+      <div class="grid" id="abcGrid"></div>
+    </section>
+
+    <section id="num" class="panel">
+      <div class="grid" id="numGrid"></div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <div class="quiz-box">
+        <div class="question" id="questionText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackText"></div>
+        <button class="next-btn" id="nextQuizBtn">Câu tiếp theo</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "kids_learning_stars_v1";
+    let stars = Number(localStorage.getItem(STORAGE_KEY) || 0);
+    const starEl = document.getElementById("starCount");
+    starEl.textContent = stars;
+
+    function addStar(n = 1) {
+      stars += n;
+      localStorage.setItem(STORAGE_KEY, String(stars));
+      starEl.textContent = stars;
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "vi-VN";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ABC data
+    const abcItems = [
+      ["A", "An"], ["Ă", "Ăn"], ["Â", "Âm"], ["B", "Bóng"], ["C", "Cá"],
+      ["D", "Dê"], ["Đ", "Đèn"], ["E", "Em"], ["Ê", "Ếch"], ["G", "Gà"],
+      ["H", "Hoa"], ["I", "Ích"], ["K", "Kẹo"], ["L", "Lá"], ["M", "Mèo"],
+      ["N", "Nơ"], ["O", "Ong"], ["Ô", "Ô tô"], ["Ơ", "Ơi"], ["P", "Pin"],
+      ["Q", "Quà"], ["R", "Rắn"], ["S", "Sao"], ["T", "Táo"], ["U", "Úc"],
+      ["Ư", "Ước"], ["V", "Voi"], ["X", "Xe"], ["Y", "Yến"]
+    ];
+    const abcGrid = document.getElementById("abcGrid");
+    abcItems.forEach(([ch, word]) => {
+      const div = document.createElement("div");
+      div.className = "tile";
+      div.innerHTML = `<div class="big">${ch}</div><div class="sub">${word}</div>`;
+      div.onclick = () => speak(`${ch}. ${word}`);
+      abcGrid.appendChild(div);
+    });
+
+    // Numbers 1-10
+    const numGrid = document.getElementById("numGrid");
+    for (let i = 1; i <= 10; i++) {
+      const div = document.createElement("div");
+      div.className = "tile";
+      div.innerHTML = `<div class="big">${i}</div><div class="sub">${"🍎".repeat(Math.min(i, 5))}${i > 5 ? "+" : ""}</div>`;
+      div.onclick = () => speak(`Số ${i}`);
+      numGrid.appendChild(div);
+    }
+
+    // Math quiz
+    let currentAnswer = 0;
+    function newQuestion() {
+      const a = Math.floor(Math.random() * 5) + 1;
+      const b = Math.floor(Math.random() * 5) + 1;
+      currentAnswer = a + b;
+      document.getElementById("questionText").textContent = `${a} + ${b} = ?`;
+      document.getElementById("feedbackText").textContent = "";
+
+      const choices = new Set([currentAnswer]);
+      while (choices.size < 4) {
+        choices.add(Math.max(1, currentAnswer + Math.floor(Math.random() * 5) - 2));
+      }
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      [...choices].sort(() => Math.random() - 0.5).forEach(val => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = val;
+        btn.onclick = () => {
+          const fb = document.getElementById("feedbackText");
+          if (val === currentAnswer) {
+            fb.textContent = "Giỏi quá! Bé được +1 sao ⭐";
+            fb.style.color = "#1b9aaa";
+            addStar(1);
+            speak("Giỏi quá");
+          } else {
+            fb.textContent = "Thử lại nhé!";
+            fb.style.color = "#e63946";
+            speak("Thử lại nhé");
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+    document.getElementById("nextQuizBtn").onclick = newQuestion;
+    newQuestion();
+  </script>
+</body>
+</html>
