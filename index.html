@@ -3,246 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Góc Học Tập Của Bé</title>
+  <meta name="theme-color" content="#FFFBF2" />
+  <title>hocbaicuTi – Học vui lớp 1</title>
   <style>
-    :root {
-      --bg: #fff9ec;
-      --card: #ffffff;
-      --primary: #ff7b54;
-      --secondary: #4ea8de;
-      --success: #2ec4b6;
-      --text: #2b2d42;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      background: linear-gradient(135deg, #ffb26b, #ff7b54);
-      color: #fff;
-      padding: 20px;
-      text-align: center;
-    }
-    .stars {
-      display: inline-block;
-      margin-top: 8px;
-      background: rgba(255,255,255,0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    main {
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
-    }
-    .tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      border: none;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #ffe5d9;
-      color: var(--text);
-    }
-    .tab-btn.active {
-      background: var(--secondary);
-      color: #fff;
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 12px;
-    }
-    .tile {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 18px 10px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-      border: 3px solid transparent;
-    }
-    .tile:hover { transform: translateY(-3px); border-color: var(--secondary); }
-    .tile .big { font-size: 36px; font-weight: 800; }
-    .tile .sub { font-size: 14px; color: #555; margin-top: 6px; }
-    .quiz-box {
-      background: var(--card);
-      border-radius: 22px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.07);
-    }
-    .question { font-size: 32px; font-weight: 800; margin-bottom: 20px; }
-    .options {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .opt-btn {
-      font-size: 24px;
-      font-weight: 700;
-      padding: 14px 26px;
-      border-radius: 16px;
-      border: 2px solid var(--secondary);
-      background: #fff;
-      cursor: pointer;
-    }
-    .feedback { margin-top: 18px; font-size: 20px; font-weight: 700; min-height: 28px; }
-    .next-btn {
-      margin-top: 14px;
-      background: var(--success);
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+:root { --bg:#FFFBF2; --card:#fff; --text:#243044; --mut:#566176; --line:#e6e1d6; --r:18px; --ac:#2563EB; --bg2:#E8F3FF; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.5 "Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif; padding-bottom:76px; }
+button { font:inherit; color:inherit; cursor:pointer; min-height:44px; border:0; background:none; }
+button:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+h1 { font-size:1.6rem; margin:.3em 0; } h2 { font-size:1.2rem; margin:1.4em 0 .5em; }
+small { color:var(--mut); }
+.t-math { --ac:#2563EB; --bg2:#E8F3FF; } .t-vietnamese { --ac:#E85D65; --bg2:#FFF0F0; }
+.t-english { --ac:#219653; --bg2:#EAF8EE; } .t-games { --ac:#D97706; --bg2:#FFF4DD; }
+main { max-width:900px; margin:0 auto; padding:14px; }
+header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:6px 12px; gap:8px; }
+.brand { font-weight:800; font-size:1.1rem; }
+.hd { display:flex; gap:8px; align-items:center; }
+.pill { background:#FFF4DD; color:#92400e; border-radius:999px; padding:6px 12px; font-weight:700; }
+#nav { position:fixed; left:0; right:0; bottom:0; z-index:6; background:#fff; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(6,1fr); }
+#nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.68rem; padding:4px 0; }
+#nav button span { font-size:1.4rem; line-height:1.2; }
+#nav [aria-current="true"] { background:#eaf1ff; font-weight:700; color:#1d4ed8; }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; text-align:left; }
+@media (min-width:768px) {
+  body { padding-bottom:0; }
+  #nav { position:static; display:flex; border:0; background:none; }
+  #nav button { flex-direction:row; gap:6px; font-size:.95rem; padding:0 12px; border-radius:12px; }
+  #nav button span { font-size:1.1rem; }
+}
+@media (prefers-reduced-motion:no-preference) { .lcard, .card[data-go] { transition:transform .15s; } .lcard:hover, .card[data-go]:hover { transform:translateY(-2px); } }
+.hero { display:flex; gap:14px; align-items:center; background:#FFF4DD; border-radius:var(--r); padding:16px; }
+.mascot { font-size:3.2rem; }
+.hero h1 { margin:0; }
+.stats { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:12px; }
+.bar { height:12px; background:#e8e4da; border-radius:99px; overflow:hidden; margin:6px 0 2px; }
+.bar i { display:block; height:100%; background:var(--ac,#2563EB); }
+.crumbs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.crumbs button { background:#fff; border:1px solid var(--line); border-radius:12px; padding:0 14px; }
+.tabs { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.tab { background:#fff; border:2px solid var(--line); border-radius:14px; padding:0 14px; font-weight:600; }
+.tab[aria-selected="true"] { background:var(--ac); border-color:var(--ac); color:#fff; }
+.cards { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+.lcard { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; text-align:left; background:var(--bg2); border:1px solid var(--line); border-left:6px solid var(--ac); border-radius:var(--r); padding:14px; min-height:96px; }
+.lcard .ico { font-size:2rem; grid-row:span 2; align-self:center; }
+.lcard small { display:block; }
+.badge { grid-column:1 / -1; font-style:normal; font-size:.85rem; font-weight:600; }
+.scard { background:var(--bg2); border-left:6px solid var(--ac); }
+.scard h3 { margin:0 0 4px; }
+.lesson ol { padding-left:22px; margin:6px 0 16px; }
+.kicker { color:var(--ac); font-weight:700; margin:0; }
+.btn { background:var(--ac); color:#fff; border-radius:14px; padding:0 22px; font-weight:700; }
+.btn[disabled] { background:#cbd2dc; cursor:not-allowed; }
+.soon { display:inline-block; background:#FFF4DD; color:#92400e; border-radius:99px; padding:0 10px; font-size:.8rem; font-weight:700; }
+.locked { opacity:.65; }
+input[type=text] { font:inherit; min-height:44px; padding:0 12px; border:2px solid var(--line); border-radius:12px; width:100%; max-width:320px; }
+.danger { background:#fee2e2; color:#991b1b; border-radius:12px; padding:0 18px; font-weight:700; }
+.opts { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin:14px 0; }
+.opt { min-height:56px; font-size:1.4rem; font-weight:700; background:#fff; border:3px solid var(--ac); border-radius:16px; }
+.opt.bad { background:#fee2e2; border-color:#e5a3a3; opacity:.7; }
+.opt.good, .opt.sel { background:var(--ac); color:#fff; }
+.q { font-size:1.7rem; } .fb { min-height:3em; font-weight:600; }
+.clockbar { position:sticky; top:56px; z-index:4; display:flex; justify-content:space-between; align-items:center; }
+.warn { color:#b45309; font-weight:800; }
   </style>
 </head>
 <body>
+<div id="app">
   <header>
-    <h1>Góc Học Tập Của Bé</h1>
-    <div class="stars">Ngôi sao đã đạt: <span id="starCount">0</span> ⭐</div>
-  </header>
-
-  <main>
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="abc">Chữ cái & Từ</button>
-      <button class="tab-btn" data-tab="num">Đếm số</button>
-      <button class="tab-btn" data-tab="quiz">Đố vui toán</button>
+    <button class="brand" data-go="home" aria-label="Về trang chủ">🎒 hocbaicuTi</button>
+    <nav id="nav" aria-label="Điều hướng chính"></nav>
+    <div class="hd">
+      <span class="pill" aria-label="Tổng sao">⭐ <b id="starCount">0</b></span>
+      <button data-go="parent" aria-label="Khu phụ huynh">🔒</button>
     </div>
-
-    <section id="abc" class="panel active">
-      <div class="grid" id="abcGrid"></div>
-    </section>
-
-    <section id="num" class="panel">
-      <div class="grid" id="numGrid"></div>
-    </section>
-
-    <section id="quiz" class="panel">
-      <div class="quiz-box">
-        <div class="question" id="questionText"></div>
-        <div class="options" id="optionsBox"></div>
-        <div class="feedback" id="feedbackText"></div>
-        <button class="next-btn" id="nextQuizBtn">Câu tiếp theo</button>
-      </div>
-    </section>
-  </main>
-
+  </header>
+  <main id="view" tabindex="-1"></main>
+</div>
   <script>
-    const STORAGE_KEY = "kids_learning_stars_v1";
-    let stars = Number(localStorage.getItem(STORAGE_KEY) || 0);
-    const starEl = document.getElementById("starCount");
-    starEl.textContent = stars;
+// DATA: 3 môn x 4 tab x 3 bài = 36 bài. Mỗi bài: [tên, trọng tâm]. Câu hỏi sẽ thêm ở Giai đoạn 2-3.
+const SUBJECTS = [
+  { id: "math", title: "Toán", icon: "🔢", tabs: [
+    { id: "numbers", title: "Bé học số", icon: "🔟", lessons: [
+      ["Số 0–10", "Đếm vật, nhận diện số, nối số với số lượng."],
+      ["Số 11–20", "Đếm, đọc, viết và sắp xếp số."],
+      ["Số đến 100", "Chục – đơn vị, tia số, nhận biết số."]]},
+    { id: "ops", title: "Phép tính vui", icon: "➕", lessons: [
+      ["Tách và gộp", "Tách số thành hai phần, gộp nhóm."],
+      ["Cộng trong phạm vi 10", "Cộng bằng hình ảnh, phép tính đơn giản."],
+      ["Trừ trong phạm vi 10", "Bớt đi, còn lại bao nhiêu."]]},
+    { id: "shapes", title: "Hình học", icon: "🔷", lessons: [
+      ["Hình phẳng", "Tròn, vuông, tam giác, chữ nhật."],
+      ["Hình khối và vị trí", "Khối cơ bản, trên/dưới, trước/sau, trong/ngoài."],
+      ["Độ dài và đoạn thẳng", "So sánh độ dài, điểm, đoạn thẳng, làm quen cm."]]},
+    { id: "real", title: "Toán thực tế", icon: "🕒", lessons: [
+      ["So sánh số", "Lớn hơn, bé hơn, bằng; sắp xếp."],
+      ["Thời gian", "Ngày trong tuần, lịch, xem giờ đúng giờ ở mức làm quen."],
+      ["Toán có lời văn", "Tình huống thêm/bớt, chọn phép tính phù hợp."]]}
+  ]},
+  { id: "vietnamese", title: "Tiếng Việt", icon: "📖", tabs: [
+    { id: "letters", title: "Chữ cái", icon: "🔤", lessons: [
+      ["Nhận biết chữ cái", "Nhận diện 29 chữ cái tiếng Việt."],
+      ["Nguyên âm và phụ âm", "Nhận diện nhóm chữ, nghe và chọn chữ."],
+      ["Chữ hoa và chữ thường", "Ghép cặp chữ hoa – chữ thường."]]},
+    { id: "sounds", title: "Âm và vần", icon: "🗣️", lessons: [
+      ["Dấu thanh", "Ngang, huyền, sắc, hỏi, ngã, nặng."],
+      ["Ghép âm thành tiếng", "Ghép âm đầu, vần và thanh tạo tiếng."],
+      ["Làm quen vần", "Luyện các vần phù hợp tiến độ lớp 1."]]},
+    { id: "reading", title: "Tập đọc", icon: "📖", lessons: [
+      ["Đọc tiếng và từ", "Đọc từ ngắn, từ quen thuộc."],
+      ["Đọc câu ngắn", "Đọc câu đơn giản và hiểu nghĩa."],
+      ["Đọc hiểu", "Truyện/đoạn ngắn tự biên soạn, nhân vật, sự việc."]]},
+    { id: "spelling", title: "Chính tả", icon: "✏️", lessons: [
+      ["Điền âm/vần", "Điền phần thiếu để tạo tiếng/từ đúng."],
+      ["c/k, g/gh, ng/ngh", "Chọn cách viết đúng theo quy tắc."],
+      ["Viết hoa và dấu câu", "Đầu câu, tên riêng, dấu chấm, dấu hỏi."]]}
+  ]},
+  { id: "english", title: "Tiếng Anh", icon: "🔠", tabs: [
+    { id: "alphabet", title: "Alphabet", icon: "🅰️", lessons: [
+      ["A–Z", "Nhận diện chữ cái, nghe tên chữ."],
+      ["Uppercase / lowercase", "Ghép chữ hoa với chữ thường."],
+      ["Letter sounds", "Làm quen âm/chữ qua từ minh họa đơn giản."]]},
+    { id: "vocab", title: "Vocabulary", icon: "🍎", lessons: [
+      ["Colors", "Red, blue, yellow, green, black, white."],
+      ["Numbers", "One đến ten; nhận diện số và nghe từ."],
+      ["Family and Animals", "Mum, dad, sister, brother; cat, dog, bird..."]]},
+    { id: "speaking", title: "Speaking", icon: "💬", lessons: [
+      ["Greetings", "Hello, Hi, Goodbye."],
+      ["Introducing yourself", "What's your name? My name is..."],
+      ["Classroom and polite words", "Please, thank you, sorry; classroom objects."]]},
+    { id: "listening", title: "Listening", icon: "🎧", lessons: [
+      ["Listen: colors/numbers", "Nghe từ, chọn hình hoặc số đúng."],
+      ["Listen: animals/objects", "Nghe và nhận diện từ."],
+      ["Listen: short sentences", "Nghe câu giao tiếp ngắn và chọn tranh."]]}
+  ]}
+];
 
-    function addStar(n = 1) {
-      stars += n;
-      localStorage.setItem(STORAGE_KEY, String(stars));
-      starEl.textContent = stars;
-    }
+// Danh sách phẳng 36 bài, id dạng math-01 ... english-12
+const LESSONS = [];
+SUBJECTS.forEach(s => {
+  let n = 0;
+  s.tabs.forEach(t => t.lessons.forEach(([title, focus]) => {
+    n++;
+    LESSONS.push({ id: `${s.id}-${String(n).padStart(2, "0")}`, num: n, subjectId: s.id,
+      tabId: t.id, tabTitle: t.title, icon: t.icon, title, focus, questions: [] });
+  }));
+});
 
-    function speak(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "vi-VN";
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
-    }
+// Huy hiệu (mục 7.1 của spec) – logic mở khóa làm ở Giai đoạn 5
+const BADGES = [
+  ["Bé chăm học", "Hoàn thành 5 bài học."], ["Siêu toán học", "Hoàn thành 4 bài Toán."],
+  ["Bạn đọc chăm chỉ", "Hoàn thành 4 bài Tiếng Việt."], ["English Star", "Hoàn thành 4 bài Tiếng Anh."],
+  ["Trí nhớ tốt", "Hoàn thành 3 lượt game ghi nhớ."], ["Nhà vô địch", "Hoàn thành toàn bộ 36 bài."]
+];
+// 8 dạng game (mục 5 của spec) – làm ở Giai đoạn 4
+const GAMES = [
+  ["G1", "Nhìn hình – chọn đáp án", "Quan sát tranh, chọn 1 trong 3–4 đáp án."],
+  ["G2", "Kéo thả / ghép đôi", "Kéo thẻ vào vị trí hoặc ghép cặp tương ứng."],
+  ["G3", "Tìm phần còn thiếu", "Điền số, chữ, âm hoặc từ còn thiếu."],
+  ["G4", "Nghe và chọn", "Phát âm thanh, bé chọn hình/từ đúng."],
+  ["G5", "Tìm điểm khác biệt", "Quan sát và tìm vật/chữ/số khác."],
+  ["G6", "Sắp xếp thứ tự", "Sắp xếp chữ cái/thẻ từ theo thứ tự."],
+  ["G7", "Lật thẻ ghi nhớ", "Lật hai thẻ để tìm cặp phù hợp."],
+  ["G8", "Đấu trường tốc độ", "Trả lời nhanh trong thời gian giới hạn."]
+];
+// QUESTIONS: mỗi bài có 1 hàm sinh câu hỏi GEN[lessonId](i) -> {prompt, options, answer, exp}. Bài chưa có hàm = "đang soạn".
+const R = n => Math.floor(Math.random() * n), shuf = a => [...a].sort(() => Math.random() - .5), pick = a => a[R(a.length)];
+const nums = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+function mc(prompt, ans, pool, exp) {
+  ans = String(ans);
+  const w = shuf([...new Set(pool.map(String))].filter(x => x !== ans)).slice(0, 3);
+  return { prompt, answer: ans, options: shuf([ans, ...w]), exp };
+}
+const FR = ["🍎", "🍌", "🐟", "⭐", "🎈"], SH = [["●", "hình tròn"], ["■", "hình vuông"], ["▲", "hình tam giác"], ["▬", "hình chữ nhật"]];
+const LET = [["A","An"],["Ă","Ăn"],["Â","Âm"],["B","Bóng"],["C","Cá"],["D","Dê"],["Đ","Đèn"],["E","Em"],["Ê","Ếch"],["G","Gà"],["H","Hoa"],["I","Ích"],["K","Kẹo"],["L","Lá"],["M","Mèo"],["N","Nơ"],["O","Ong"],["Ô","Ô tô"],["Ơ","Ơi"],["P","Pin"],["Q","Quà"],["R","Rắn"],["S","Sao"],["T","Táo"],["U","Úc"],["Ư","Ước"],["V","Voi"],["X","Xe"],["Y","Yến"]];
+const VOW = "aăâeêioôơuưy", AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const COL = [["🔴","red"],["🔵","blue"],["🟡","yellow"],["🟢","green"],["⚫","black"],["⚪","white"]];
+const AN = [["🐱","cat"],["🐶","dog"],["🐦","bird"],["🐟","fish"],["🐴","horse"],["🐷","pig"]];
+const NUM = ["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+const GEN = {
+  "math-01": () => { const n = 1 + R(10), e = pick(FR); return mc(`Có bao nhiêu ${e}?\n${e.repeat(n)}`, n, nums(0, 10), `Đếm từng hình: có ${n}.`); },
+  "math-02": i => { const n = 11 + R(9); return i % 2 ? mc(`Số liền sau của ${n} là?`, n + 1, nums(n - 2, n + 3), `${n} thêm 1 là ${n + 1}.`) : mc(`Số liền trước của ${n} là?`, n - 1, nums(n - 3, n + 2), `${n} bớt 1 là ${n - 1}.`); },
+  "math-03": () => { const t = 1 + R(9), d = R(10), v = t * 10 + d; return mc(`${t} chục ${d} đơn vị là số nào?`, v, [v + 1, v - 1, v + 10, d * 10 + t], `${t} chục là ${t * 10}, thêm ${d} là ${v}.`); },
+  "math-04": () => { const s = 2 + R(9), a = 1 + R(s - 1); return mc(`${s} gồm ${a} và mấy?`, s - a, nums(0, s), `${a} và ${s - a} gộp lại là ${s}.`); },
+  "math-05": () => { const a = 1 + R(9), b = 1 + R(10 - a); return mc(`${a} + ${b} = ?`, a + b, nums(0, 10), `${a} thêm ${b} là ${a + b}.`); },
+  "math-06": () => { const a = 2 + R(9), b = 1 + R(a); return mc(`${a} - ${b} = ?`, a - b, nums(0, 10), `${a} bớt ${b} còn ${a - b}.`); },
+  "math-07": i => { const [s, n] = pick(SH); return i % 2 ? mc(`Hình nào là ${n}?`, s, SH.map(x => x[0]), `${s} là ${n}.`) : mc(`${s} là hình gì?`, n, SH.map(x => x[1]), `${s} là ${n}.`); },
+  "math-10": () => { const a = R(11), b = R(5) ? R(11) : a, r = a > b ? ">" : a < b ? "<" : "="; return mc(`${a} ? ${b}  (chọn dấu)`, r, [">", "<", "="], `${a} ${r} ${b}.`); },
+  "math-12": i => { const a = 1 + R(5), b = 1 + R(5), n = pick(["kẹo", "bóng", "hoa"]); return i % 2 ? mc(`Bé có ${a} ${n}, thêm ${b} ${n}. Bé có tất cả mấy ${n}?`, a + b, nums(0, 12), `${a} + ${b} = ${a + b}.`) : mc(`Bé có ${a + b} ${n}, cho bạn ${b} ${n}. Còn lại mấy ${n}?`, a, nums(0, 12), `${a + b} - ${b} = ${a}.`); },
+  "vietnamese-01": () => { const [c, w] = pick(LET); return mc(`Từ "${w}" bắt đầu bằng chữ cái nào?`, c, LET.map(x => x[0]), `"${w}" bắt đầu bằng chữ ${c}.`); },
+  "vietnamese-02": () => { const [c] = pick(LET), v = VOW.includes(c.toLowerCase()); return mc(`Chữ "${c}" là nguyên âm hay phụ âm?`, v ? "nguyên âm" : "phụ âm", ["nguyên âm", "phụ âm"], `Chữ ${c} là ${v ? "nguyên âm" : "phụ âm"}.`); },
+  "vietnamese-03": i => { const [c] = pick(LET); return i % 2 ? mc(`Chữ hoa của "${c.toLowerCase()}" là?`, c, LET.map(x => x[0]), `Chữ hoa của ${c.toLowerCase()} là ${c}.`) : mc(`Chữ thường của "${c}" là?`, c.toLowerCase(), LET.map(x => x[0].toLowerCase()), `Chữ thường của ${c} là ${c.toLowerCase()}.`); },
+  "english-01": () => { const k = R(25); return mc(`Which letter comes after ${AZ[k]}?`, AZ[k + 1], AZ, `After ${AZ[k]} comes ${AZ[k + 1]}.`); },
+  "english-02": i => { const c = pick(AZ); return i % 2 ? mc(`Uppercase of "${c.toLowerCase()}"?`, c, AZ, `${c.toLowerCase()} → ${c}.`) : mc(`Lowercase of "${c}"?`, c.toLowerCase(), AZ.map(x => x.toLowerCase()), `${c} → ${c.toLowerCase()}.`); },
+  "english-04": () => { const [e, n] = pick(COL); return mc(`Which color is ${e}?`, n, COL.map(x => x[1]), `${e} is ${n}.`); },
+  "english-05": i => { const n = 1 + R(10); return i % 2 ? mc(`${n} in English is?`, NUM[n], NUM, `${n} is ${NUM[n]}.`) : mc(`Which number is "${NUM[n]}"?`, n, nums(0, 10), `${NUM[n]} is ${n}.`); },
+  "english-06": () => { const [e, n] = pick(AN); return mc(`${e} = ?`, n, AN.map(x => x[1]), `${e} is a ${n}.`); }
+};
+// CONFIG + STATE + STORAGE
+const CONFIG = { key: "hocbaicuti_v1", version: 1, starsPerLevel: 100 };
+const defaults = () => ({ v: CONFIG.version, stars: 0, name: "", status: {}, last: null, tab: {}, badges: [], sound: true, timer: true });
+let save = defaults();
+const ui = { view: "home", subject: null, tab: null, lesson: null };
 
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CONFIG.key));
+    if (d && d.v === CONFIG.version && typeof d === "object") save = { ...defaults(), ...d };
+  } catch (e) { save = defaults(); }
+}
+function persist() {
+  try { localStorage.setItem(CONFIG.key, JSON.stringify(save)); } catch (e) { /* bỏ qua nếu bị chặn */ }
+}
+// VIEWS: mỗi màn hình là một hàm trả về HTML
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const STATUS = { todo: "⚪ Chưa học", doing: "🟡 Đang học", done: "✅ Đã hoàn thành" };
+const stat = id => save.status[id] || "todo";
+const subj = id => SUBJECTS.find(s => s.id === id);
+const lessonsOf = sid => LESSONS.filter(l => l.subjectId === sid);
+const progress = sid => { const L = sid ? lessonsOf(sid) : LESSONS; return [L.filter(l => stat(l.id) === "done").length, L.length]; };
+const bar = ([d, t]) => `<div class="bar" role="progressbar" aria-valuenow="${d}" aria-valuemin="0" aria-valuemax="${t}"><i style="width:${d / t * 100}%"></i></div><small>${d}/${t} bài hoàn thành</small>`;
+const crumbs = () => `<div class="crumbs"><button data-go="back">← Quay lại</button><button data-go="home">🏠 Trang chủ</button></div>`;
+const soon = gd => `<span class="soon">Sắp có • Giai đoạn ${gd}</span>`;
 
-    // ABC data
-    const abcItems = [
-      ["A", "An"], ["Ă", "Ăn"], ["Â", "Âm"], ["B", "Bóng"], ["C", "Cá"],
-      ["D", "Dê"], ["Đ", "Đèn"], ["E", "Em"], ["Ê", "Ếch"], ["G", "Gà"],
-      ["H", "Hoa"], ["I", "Ích"], ["K", "Kẹo"], ["L", "Lá"], ["M", "Mèo"],
-      ["N", "Nơ"], ["O", "Ong"], ["Ô", "Ô tô"], ["Ơ", "Ơi"], ["P", "Pin"],
-      ["Q", "Quà"], ["R", "Rắn"], ["S", "Sao"], ["T", "Táo"], ["U", "Úc"],
-      ["Ư", "Ước"], ["V", "Voi"], ["X", "Xe"], ["Y", "Yến"]
-    ];
-    const abcGrid = document.getElementById("abcGrid");
-    abcItems.forEach(([ch, word]) => {
-      const div = document.createElement("div");
-      div.className = "tile";
-      div.innerHTML = `<div class="big">${ch}</div><div class="sub">${word}</div>`;
-      div.onclick = () => speak(`${ch}. ${word}`);
-      abcGrid.appendChild(div);
-    });
+const lessonCard = l => `<button class="lcard t-${l.subjectId}" data-go="lesson" data-id="${l.id}"><span class="ico" aria-hidden="true">${l.icon}</span><span><b>Bài ${l.num}: ${esc(l.title)}</b><small>${esc(l.focus)}</small></span><em class="badge">${STATUS[stat(l.id)]} • Mở bài</em></button>`;
+const subjCard = s => `<button class="card scard t-${s.id}" data-go="${s.id}"><h3>${s.icon} ${s.title}</h3><small>4 chủ đề • 12 bài</small>${bar(progress(s.id))}</button>`;
 
-    // Numbers 1-10
-    const numGrid = document.getElementById("numGrid");
-    for (let i = 1; i <= 10; i++) {
-      const div = document.createElement("div");
-      div.className = "tile";
-      div.innerHTML = `<div class="big">${i}</div><div class="sub">${"🍎".repeat(Math.min(i, 5))}${i > 5 ? "+" : ""}</div>`;
-      div.onclick = () => speak(`Số ${i}`);
-      numGrid.appendChild(div);
-    }
+const V = {
+  home() {
+    const l = LESSONS.find(x => x.id === save.last), lvl = Math.floor(save.stars / CONFIG.starsPerLevel) + 1;
+    const mission = (txt, go, tab) => `<button class="card" data-go="${go}" data-tab="${tab}">${txt}</button>`;
+    return `<section class="hero"><div class="mascot" aria-hidden="true">🦊</div><div><h1>Xin chào, ${esc(save.name || "bạn nhỏ")}!</h1><p style="margin:0">Hôm nay mình học gì nào?</p></div></section>
+<div class="stats"><div class="card"><b>⭐ ${save.stars} sao</b><br><small>Cấp ${lvl}</small></div><div class="card"><b>Tiến độ tổng thể</b>${bar(progress())}</div></div>
+<h2>Học tiếp</h2>${l ? lessonCard(l) : `<div class="card">Chưa có bài nào. Chọn một môn để bắt đầu nhé!</div>`}
+<h2>Chọn môn học</h2><div class="grid">${SUBJECTS.map(subjCard).join("")}</div>
+<h2>Nhiệm vụ hôm nay</h2><div class="grid">${mission("🔢 1 bài Toán", "math", "numbers")}${mission("🍎 5 từ tiếng Anh", "english", "vocab")}${mission("📖 1 đoạn đọc", "vietnamese", "reading")}</div>
+<p><small>Phần thưởng nhiệm vụ sẽ có ở Giai đoạn 5.</small></p>
+<div class="grid" style="margin-top:12px"><button class="card" data-go="games">🎮 Trò chơi</button><button class="card" data-go="achievements">🏆 Thành tích</button></div>`;
+  },
+  subject() {
+    const s = subj(ui.subject), tb = s.tabs.find(t => t.id === ui.tab) || s.tabs[0];
+    return `${crumbs()}<section class="t-${s.id}"><h1>${s.icon} ${s.title}</h1>${bar(progress(s.id))}
+<div class="tabs" role="tablist">${s.tabs.map(t => `<button class="tab" role="tab" aria-selected="${t.id === tb.id}" data-go="tab" data-id="${t.id}">${t.icon} ${esc(t.title)}</button>`).join("")}</div>
+<div class="cards">${LESSONS.filter(l => l.tabId === tb.id).map(lessonCard).join("")}</div><h2>Kiểm tra</h2><div class="grid">${EXAMS.map((e, k) => `<button class="card" data-act="exam" data-k="${k}">⏱️ ${e[0]}<br><small>${e[1]} câu • ${e[2] / 60} phút${save.timer ? "" : " (không tính giờ)"}</small></button>`).join("")}</div></section>`;
+  },
+  lesson() {
+    const l = LESSONS.find(x => x.id === ui.lesson);
+    return `${crumbs()}<section class="card lesson t-${l.subjectId}"><p class="kicker">${subj(l.subjectId).title} • ${esc(l.tabTitle)}</p>
+<h1>${l.icon} Bài ${l.num}: ${esc(l.title)}</h1><p>${STATUS[stat(l.id)]}</p>
+<h2>Mục tiêu</h2><p>${esc(l.focus)}</p>
+<h2>Bài gồm 10 câu</h2><ol><li>Chặng 1 – Làm quen: 3 câu</li><li>Chặng 2 – Luyện tập: 4 câu</li><li>Chặng 3 – Thử thách: 3 câu</li></ol>
+${GEN[l.id] ? `<button class="btn" data-act="start" data-id="${l.id}">▶ Bắt đầu</button>` : `<button class="btn" disabled>▶ Bắt đầu</button> <span class="soon">Nội dung đang soạn</span>`}</section>`;
+  },
+  games() {
+    return `${crumbs()}<section class="t-games"><h1>🎮 Trò chơi</h1><p>8 dạng chơi sẽ có trong bài học và khu thử thách.</p>
+<div class="grid">${GAMES.map(g => `<div class="card scard"><h3>${g[0]} • ${esc(g[1])}</h3><small>${esc(g[2])}</small><p>${soon(4)}</p></div>`).join("")}</div></section>`;
+  },
+  achievements() {
+    return `${crumbs()}<h1>🏆 Thành tích</h1><div class="card"><b>⭐ Tổng sao: ${save.stars}</b></div>
+<h2>Huy hiệu</h2><div class="grid">${BADGES.map(b => { const u = save.badges.includes(b[0]); return `<div class="card ${u ? "" : "locked"}">${u ? "🏅" : "🔒"} <b>${b[0]}</b><br><small>${b[1]}</small></div>`; }).join("")}</div>
+<h2>Tiến độ từng môn</h2><div class="grid">${SUBJECTS.map(subjCard).join("")}</div>
+<h2>Lịch sử học</h2><div class="card"><small>Chưa có lượt học nào.</small></div>`;
+  },
+  parent() {
+    return `${crumbs()}<h1>🔒 Khu phụ huynh</h1>
+<div class="card"><label for="nameInput"><b>Tên gọi của bé</b> (không cần họ tên thật)</label><br><input type="text" id="nameInput" maxlength="20" value="${esc(save.name)}"></div>
+<h2>Tiến độ</h2><div class="grid">${SUBJECTS.map(subjCard).join("")}</div>
+<h2>Cài đặt</h2><div class="card"><label><input type="checkbox" id="optSound" ${save.sound ? "checked" : ""}> Bật âm thanh và giọng đọc</label><br><label><input type="checkbox" id="optTimer" ${save.timer ? "checked" : ""}> Bật chế độ tính giờ khi kiểm tra</label></div>
+<h2>Dữ liệu</h2><div class="card"><p>Dữ liệu chỉ lưu trên thiết bị này; xóa dữ liệu trình duyệt sẽ làm mất tiến độ.</p><button class="danger" data-act="reset">Đặt lại toàn bộ dữ liệu</button></div>`;
+  }
+};
+// NAVIGATION + render + sự kiện
+const NAV = [["home", "🏠", "Trang chủ"], ["math", "🔢", "Toán"], ["vietnamese", "📖", "Tiếng Việt"], ["english", "🔠", "Tiếng Anh"], ["games", "🎮", "Trò chơi"], ["achievements", "🏆", "Thành tích"]];
 
-    // Math quiz
-    let currentAnswer = 0;
-    function newQuestion() {
-      const a = Math.floor(Math.random() * 5) + 1;
-      const b = Math.floor(Math.random() * 5) + 1;
-      currentAnswer = a + b;
-      document.getElementById("questionText").textContent = `${a} + ${b} = ?`;
-      document.getElementById("feedbackText").textContent = "";
+function go(view, o = {}) {
+  clearInterval(tick);
+  Object.assign(ui, { view, subject: null, tab: null, lesson: null }, o);
+  if (subj(view)) { ui.subject = view; ui.view = "subject"; ui.tab = o.tab || save.tab[view] || subj(view).tabs[0].id; }
+  if (view === "lesson") {
+    const l = LESSONS.find(x => x.id === o.lesson);
+    ui.subject = l.subjectId; ui.tab = l.tabId; save.last = l.id; persist();
+  }
+  render();
+}
+function back() { ["lesson", "play", "result", "exam", "examResult"].includes(ui.view) ? go(ui.subject, { tab: ui.tab }) : go("home"); }
 
-      const choices = new Set([currentAnswer]);
-      while (choices.size < 4) {
-        choices.add(Math.max(1, currentAnswer + Math.floor(Math.random() * 5) - 2));
-      }
+function render(keep) {
+  const cur = ui.subject || ui.view;
+  document.getElementById("view").innerHTML = V[ui.view]();
+  document.getElementById("nav").innerHTML = NAV.map(([id, ic, lb]) => `<button data-go="${id}" aria-current="${id === cur}"><span aria-hidden="true">${ic}</span>${lb}</button>`).join("");
+  document.getElementById("starCount").textContent = save.stars;
+  if (!keep) window.scrollTo(0, 0);
+}
 
-      const box = document.getElementById("optionsBox");
-      box.innerHTML = "";
-      [...choices].sort(() => Math.random() - 0.5).forEach(val => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = val;
-        btn.onclick = () => {
-          const fb = document.getElementById("feedbackText");
-          if (val === currentAnswer) {
-            fb.textContent = "Giỏi quá! Bé được +1 sao ⭐";
-            fb.style.color = "#1b9aaa";
-            addStar(1);
-            speak("Giỏi quá");
-          } else {
-            fb.textContent = "Thử lại nhé!";
-            fb.style.color = "#e63946";
-            speak("Thử lại nhé");
-          }
-        };
-        box.appendChild(btn);
-      });
-    }
-    document.getElementById("nextQuizBtn").onclick = newQuestion;
-    newQuestion();
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]");
+  if (a && act(a.dataset)) return;
+  if (a && a.dataset.act === "reset") {
+    if (confirm("Xóa toàn bộ tiến độ, sao và cài đặt?\nChỉ người lớn thực hiện thao tác này.")) { save = defaults(); persist(); go("home"); }
+    return;
+  }
+  const t = e.target.closest("[data-go]");
+  if (!t) return;
+  const g = t.dataset.go;
+  if (g === "back") back();
+  else if (g === "lesson") go("lesson", { lesson: t.dataset.id });
+  else if (g === "tab") { ui.tab = t.dataset.id; save.tab[ui.subject] = ui.tab; persist(); render(); }
+  else go(g, { tab: t.dataset.tab });
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "optSound") { save.sound = e.target.checked; persist(); }
+  if (e.target.id === "optTimer") { save.timer = e.target.checked; persist(); }
+  if (e.target.id === "nameInput") { save.name = e.target.value.trim().slice(0, 20); persist(); }
+});
+// ENGINE: học bài, thưởng sao, huy hiệu, âm thanh, kiểm tra có đồng hồ
+const STAGES = ["Làm quen", "Luyện tập", "Thử thách"];
+const EXAMS = [["Kiểm tra nhanh", 10, 180], ["Kiểm tra môn", 20, 600], ["Siêu thử thách", 30, 900]];
+const EMOJI = /[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu;
+let run = null, ex = null, tick = null;
+
+// AUDIO (không tự phát; chỉ khi bé bấm)
+function sfx(ok) { if (!save.sound) return; try { const c = sfx.c || (sfx.c = new AudioContext()), o = c.createOscillator(), g = c.createGain(); o.frequency.value = ok ? 880 : 300; g.gain.value = .08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .15); } catch (e) {} }
+function say(t, sid) { if (!save.sound || !("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = sid === "english" ? "en-US" : "vi-VN"; u.rate = .9; speechSynthesis.speak(u); }
+
+// REWARD
+function addStars(n) { save.stars += n; persist(); }
+function checkBadges() {
+  const d = id => LESSONS.filter(l => (!id || l.subjectId === id) && stat(l.id) === "done").length;
+  const rules = [d() >= 5, d("math") >= 4, d("vietnamese") >= 4, d("english") >= 4, false, d() >= 36];
+  const nb = BADGES.filter((b, i) => rules[i] && !save.badges.includes(b[0])).map(b => b[0]);
+  save.badges.push(...nb); persist(); return nb;
+}
+
+// LESSON ENGINE
+function genQs(l, n = 10) {
+  const g = GEN[l.id], out = [], seen = new Set();
+  for (let k = 0; out.length < n && k < n * 30; k++) {
+    const q = g(out.length);
+    if (!seen.has(q.prompt) || k > n * 20) { seen.add(q.prompt); out.push({ ...q, stage: out.length < 3 ? 0 : out.length < 7 ? 1 : 2 }); }
+  }
+  return out;
+}
+function startRun(l, qs, review) {
+  run = { l, qs: qs || genQs(l), i: 0, tries: 0, done: false, bad: [], first: 0, stars: 0, bonus: 0, last: 0, wrong: [], review: !!review };
+  if (!review && stat(l.id) === "todo") { save.status[l.id] = "doing"; persist(); }
+  Object.assign(ui, { view: "play", subject: l.subjectId, tab: l.tabId, lesson: l.id }); render();
+}
+function answer(v) {
+  const q = run.qs[run.i]; if (run.done) return;
+  run.tries++;
+  if (v === q.answer) {
+    run.done = true; run.last = run.review ? 0 : run.tries === 1 ? 10 : 5;
+    run.stars += run.last; if (run.tries === 1) run.first++; else run.wrong.push(q);
+    addStars(run.last); sfx(true);
+  } else { run.bad.push(v); sfx(false); }
+  render(true);
+}
+function nextQ() {
+  run.i++; run.done = false; run.tries = 0; run.bad = [];
+  if (run.i < run.qs.length) return render();
+  if (!run.review && stat(run.l.id) !== "done") { save.status[run.l.id] = "done"; run.bonus = 20; addStars(20); }
+  run.nb = checkBadges(); ui.view = "result"; render();
+}
+
+// EXAM ENGINE (đồng hồ theo mốc deadline)
+function startExam(k, sid) {
+  const [, n, sec] = EXAMS[k], ls = lessonsOf(sid).filter(l => GEN[l.id]), qs = [];
+  for (let t = 0; qs.length < n && t < n * 30; t++) { const q = GEN[pick(ls).id](R(10)); if (!qs.some(x => x.prompt === q.prompt) || t > n * 20) qs.push(q); }
+  ex = { k, sid, qs, ans: [], t0: Date.now(), end: save.timer ? Date.now() + sec * 1000 : 0 };
+  Object.assign(ui, { view: "exam", subject: sid }); render();
+  if (ex.end) { tick = setInterval(tickFn, 500); tickFn(); }
+}
+function tickFn() {
+  if (!ex || ui.view !== "exam" || !ex.end) return;
+  const left = Math.max(0, Math.ceil((ex.end - Date.now()) / 1000)), c = document.getElementById("clock");
+  if (c) { c.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; c.className = left < 30 ? "warn" : ""; }
+  if (left <= 0) submitExam(true);
+}
+function submitExam(auto) {
+  if (!auto && !confirm("Nộp bài bây giờ nhé?")) return;
+  clearInterval(tick);
+  const ok = ex.qs.filter((q, i) => ex.ans[i] === q.answer).length, blank = ex.qs.length - ex.ans.filter(Boolean).length;
+  const stars = EXAMS[ex.k][1] === 30 ? 30 : 0; addStars(stars);
+  ex.res = { ok, blank, stars, sec: Math.round((Date.now() - ex.t0) / 1000) };
+  ui.view = "examResult"; render();
+}
+document.addEventListener("visibilitychange", tickFn);
+
+// ACTIONS (gọi từ nav.js)
+function act(d) {
+  switch (d.act) {
+    case "start": startRun(LESSONS.find(x => x.id === d.id)); return true;
+    case "review": startRun(run.l, run.wrong.map(q => ({ ...q })), true); return true;
+    case "opt": answer(d.v); return true;
+    case "next": nextQ(); return true;
+    case "say": say(run.qs[run.i].prompt.split("\n")[0].replace(EMOJI, ""), run.l.subjectId); return true;
+    case "exam": startExam(+d.k, ui.subject); return true;
+    case "eopt": ex.ans[+d.i] = d.v; document.querySelectorAll(`[data-act=eopt][data-i="${d.i}"]`).forEach(b => b.classList.toggle("sel", b.dataset.v === d.v)); return true;
+    case "submit": submitExam(); return true;
+  }
+  return false;
+}
+
+// VIEWS của engine
+V.play = () => {
+  const q = run.qs[run.i], l = run.l;
+  return `${crumbs()}<section class="card t-${l.subjectId}"><p class="kicker">${esc(l.title)} • Chặng ${q.stage + 1}: ${STAGES[q.stage]} • Câu ${run.i + 1}/${run.qs.length}</p>
+<div class="bar"><i style="width:${run.i / run.qs.length * 100}%"></i></div>
+<h1 class="q">${esc(q.prompt).replace(/\n/g, "<br>")}</h1><button class="tab" data-act="say">🔊 Nghe</button>
+<div class="opts">${q.options.map(o => `<button class="opt ${run.bad.includes(o) ? "bad" : ""} ${run.done && o === q.answer ? "good" : ""}" data-act="opt" data-v="${esc(o)}" ${run.done || run.bad.includes(o) ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+<p class="fb">${run.done ? `🎉 ${run.last === 10 ? "Giỏi quá! +10 ⭐" : run.last === 5 ? "Đúng rồi! +5 ⭐" : "Đúng rồi!"}<br><small>${esc(q.exp)}</small>` : run.bad.length ? `💪 Mình thử lại nhé!${run.bad.length > 1 ? `<br><small>Gợi ý: ${esc(q.exp)}</small>` : ""}` : ""}</p>
+${run.done ? `<button class="btn" data-act="next">${run.i + 1 < run.qs.length ? "Tiếp tục ▶" : "Xem kết quả ▶"}</button>` : ""}</section>`;
+};
+V.result = () => {
+  const l = run.l, nx = LESSONS.find(x => x.subjectId === l.subjectId && x.num === l.num + 1 && GEN[x.id]);
+  return `${crumbs()}<section class="card t-${l.subjectId}"><h1>🎉 ${run.review ? "Ôn tập xong!" : "Hoàn thành bài!"}</h1>
+<p>Đúng ngay lần đầu: <b>${run.first}/${run.qs.length}</b></p><p>⭐ Sao nhận được: <b>${run.stars + run.bonus}</b>${run.bonus ? ` (gồm ${run.bonus} sao hoàn thành bài)` : ""}</p>
+${run.nb && run.nb.length ? `<p>🏅 Huy hiệu mới: <b>${run.nb.map(esc).join(", ")}</b></p>` : ""}<p>Bé làm tốt lắm, cứ học vui nhé!</p>
+${run.wrong.length && !run.review ? `<button class="btn" data-act="review">Ôn câu sai</button> ` : ""}${nx ? `<button class="btn" data-act="start" data-id="${nx.id}">Bài tiếp theo ▶</button> ` : ""}<button class="tab" data-go="${l.subjectId}">Về môn học</button></section>`;
+};
+V.exam = () => `${crumbs()}<div class="card clockbar"><b>${EXAMS[ex.k][0]}</b>${ex.end ? `<span>⏱️ <span id="clock"></span></span>` : `<small>Không tính giờ</small>`}</div>
+${ex.qs.map((q, i) => `<section class="card"><p><b>${i + 1}.</b> ${esc(q.prompt).replace(/\n/g, "<br>")}</p><div class="opts">${q.options.map(o => `<button class="opt ${ex.ans[i] === o ? "sel" : ""}" data-act="eopt" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div></section>`).join("")}
+<button class="btn" data-act="submit">Nộp bài</button>`;
+V.examResult = () => {
+  const r = ex.res, n = ex.qs.length;
+  return `${crumbs()}<section class="card"><h1>📋 Kết quả</h1><p>Đúng: <b>${r.ok}/${n}</b> (${Math.round(r.ok / n * 100)}%)</p><p>Chưa trả lời: ${r.blank}</p><p>Thời gian: ${Math.floor(r.sec / 60)} phút ${r.sec % 60} giây</p>${r.stars ? `<p>⭐ +${r.stars}</p>` : ""}
+<h2>Xem lại</h2>${ex.qs.map((q, i) => ex.ans[i] === q.answer ? "" : `<div class="card"><b>${i + 1}.</b> ${esc(q.prompt)}<br>${ex.ans[i] ? `Bé chọn: ${esc(ex.ans[i])}` : "Chưa trả lời"} • Đáp án: <b>${esc(q.answer)}</b><br><small>${esc(q.exp)}</small></div>`).join("") || "<p>Bé đúng hết rồi! 🎉</p>"}</section>`;
+};
+// INIT
+load();
+render();
   </script>
 </body>
 </html>
